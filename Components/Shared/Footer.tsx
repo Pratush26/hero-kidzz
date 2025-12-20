@@ -6,15 +6,15 @@ import { FaSquareXTwitter } from "react-icons/fa6";
 
 export default function Footer() {
     return (
-        <section className="bg-(--primary) w-full px-4 py-6 space-y-4 text-white">
+        <section className="bg-(--base-300) w-full px-4 py-6 space-y-4 text-white">
             <footer className="grid grid-cols-4 w-11/12 mx-auto text-sm font-medium">
                 <Link href="/" className="flex gap-2 items-center">
                     <Image src={"/assets/logo.png"} height={40} width={40} style={{ objectFit: "contain" }} alt="Logo" className="" />
                     <h5 className="text-2xl font-semibold">Hero Kidzz</h5>
                 </Link>
                 <div className="flex flex-col gap-2">
-                    <Link className="trns hover:text-gray-500" href="/">Home</Link>
-                    <Link className="trns hover:text-gray-500" href="/all-products">All Products</Link>
+                    <Link className="trns hover:text-gray-500 w-fit" href="/">Home</Link>
+                    <Link className="trns hover:text-gray-500 w-fit" href="/all-products">All Products</Link>
                 </div>
                 <div className="flex flex-col gap-2">
                     <Link className="trns hover:text-gray-500" href="/register">Register</Link>
@@ -23,9 +23,9 @@ export default function Footer() {
                 <div className="flex flex-col gap-2">
                     <h5 className="text-xl font-semibold">Social Links</h5>
                     <span className="flex gap-2 text-xl">
-                        <a className="trns hover:text-gray-500" href="http://facebook.com" target="_blank"><FaFacebook /></a>
-                        <a className="trns hover:text-gray-500" href="http://instagram.com" target="_blank"><AiFillInstagram /></a>
-                        <a className="trns hover:text-gray-500" href="http://twitter.com" target="_blank"><FaSquareXTwitter /></a>
+                        <a className="trns hover:text-gray-500 w-fit" href="http://facebook.com" target="_blank"><FaFacebook /></a>
+                        <a className="trns hover:text-gray-500 w-fit" href="http://instagram.com" target="_blank"><AiFillInstagram /></a>
+                        <a className="trns hover:text-gray-500 w-fit" href="http://twitter.com" target="_blank"><FaSquareXTwitter /></a>
                     </span>
                 </div>
             </footer>
