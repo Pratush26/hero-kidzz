@@ -3,25 +3,31 @@ import { z } from "zod";
 export const loginSchema = z.object({
   email: z.email("Invalid email address"),
 
-  password: z.string().min(1, "Password is required")
-    .min(8, "Password must be at least 8 characters"),
+  password: z.string()
+    .min(1, "Password is required")
+    .min(8, "Password must be at least 8 characters")
+    .regex(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/,
+      "Password must contain uppercase, lowercase, number and be at least 8 characters"
+    ),
 });
 
 export type LoginInput = z.infer<typeof loginSchema>;
 
 export const signUpSchema = z.object({
-  name: z.string().min(1, "Name is required")
+  name: z.string()
+    .min(1, "Name is required")
     .max(30, "Name can contain only 30 characters"),
 
   email: z.email("Invalid email address"),
 
   password: z.string()
     .min(1, "Password is required")
-    .min(8, "Password must be at least 8 characters"),
+    .min(8, "Password must be at least 8 characters")
+    .regex(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/,
+      "Password must contain uppercase, lowercase, number and be at least 8 characters"
+    ),
 
-  photo: z.string()
-    .min(1, "Photo is required")
-    .url("Invalid photo URL"),
+  photo: z.string().min(1, "Photo is required"),
 
   phone: z.string()
     .min(1, "Phone number is required")

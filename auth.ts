@@ -19,7 +19,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       const user = await User.findOne({ email });
       if (!user) throw new Error("No user found");
 
-      const isPasswordValid = await bcrypt.compare(credentials?.password as string, password);
+      const isPasswordValid = await bcrypt.compare(password, user?.password);
       if (!isPasswordValid) throw new Error("Invalid password");
 
       return {

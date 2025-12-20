@@ -1,8 +1,10 @@
 import Link from "next/link";
 import NavLink from "../NavLink";
 import Image from "next/image";
+import { auth, signOut } from "@/auth";
 
-export default function Navbar() {
+export default async function Navbar() {
+    const session = await auth()
     return (
         <section className="bg-(--primary) text-white w-full">
             <nav className="flex items-center justify-between w-11/12 mx-auto py-4 text-sm font-medium">
@@ -14,10 +16,25 @@ export default function Navbar() {
                     <NavLink href="/">Home</NavLink>
                     <NavLink href="/all-products">All Products</NavLink>
                 </div>
-                <div className="space-x-2">
-                    <NavLink href="/register">Register</NavLink>
-                    <NavLink href="/login">Login</NavLink>
-                </div>
+                {
+                    session?.user?
+                        <div className="flex items-center gap-2">
+                            <Image src={session?.user?.image as string} height={40} width={40} style={{ objectFit: "cover" }} alt="user image" className="rounded-full aspect-square" />
+                            <form
+                                action={async () => {
+                                    "use server"
+                                    await signOut()
+                                }}
+                            >
+                                <button className="btn btn-primary trns rounded-md">Log Out</button>
+                            </form>
+                        </div>
+                        :
+                        <div className="space-x-2">
+                            <NavLink href="/register">Register</NavLink>
+                            <NavLink href="/login">Login</NavLink>
+                        </div>
+                }
             </nav>
         </section>
     )

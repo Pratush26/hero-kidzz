@@ -74,10 +74,16 @@ body {
 .btn-primary:hover{
   transform: scale(1.03);
 }
+.btn-primary:disabled{
+  background: darkgray;
+}
 .btn-out{
   border: 1px solid var(--foreground);
 }
 .btn-out:hover{
   transform: scale(1.03);
   box-shadow: 2px 2px 8px color-mix(in oklch, var(--color-primary) 20%, transparent);;
+}
+.btn-out:disabled{
+  color: darkgray;
 }
